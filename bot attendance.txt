@@ -11,11 +11,11 @@ temp_name = ""
 
 def main_menu():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    btn1 = types.KeyboardButton("Ученики")
-    btn2 = types.KeyboardButton("Добавить")
-    btn3 = types.KeyboardButton("Отметить")
-    btn4 = types.KeyboardButton("Журнал")
-    btn5 = types.KeyboardButton("Очистить")
+    btn1 = types.KeyboardButton("РЈС‡РµРЅРёРєРё")
+    btn2 = types.KeyboardButton("Р”РѕР±Р°РІРёС‚СЊ")
+    btn3 = types.KeyboardButton("РћС‚РјРµС‚РёС‚СЊ")
+    btn4 = types.KeyboardButton("Р–СѓСЂРЅР°Р»")
+    btn5 = types.KeyboardButton("РћС‡РёСЃС‚РёС‚СЊ")
     markup.add(btn1, btn2, btn3)
     markup.add(btn4, btn5)
     return markup
@@ -24,7 +24,7 @@ def main_menu():
 def start_message(message):
     bot.send_message(
         message.chat.id, 
-        "Бот готов. Сначала кнопка 'Добавить', потом 'Отметить'", 
+        "Р‘РѕС‚ РіРѕС‚РѕРІ. РЎРЅР°С‡Р°Р»Р° РєРЅРѕРїРєР° 'Р”РѕР±Р°РІРёС‚СЊ', РїРѕС‚РѕРј 'РћС‚РјРµС‚РёС‚СЊ'", 
         reply_markup=main_menu()
     )
 
@@ -33,62 +33,62 @@ def answer(message):
     global mode, temp_name
     text = message.text
 
-    if text == "Ученики":
+    if text == "РЈС‡РµРЅРёРєРё":
         if not students:
-            bot.send_message(message.chat.id, "В списке учеников пока пусто")
+            bot.send_message(message.chat.id, "Р’ СЃРїРёСЃРєРµ СѓС‡РµРЅРёРєРѕРІ РїРѕРєР° РїСѓСЃС‚Рѕ")
         else:
-            res = "Все ученики в базе: "
+            res = "Р’СЃРµ СѓС‡РµРЅРёРєРё РІ Р±Р°Р·Рµ: "
             for s in students:
                 res = res + s + ", "
             bot.send_message(message.chat.id, res)
 
-    elif text == "Добавить":
-        bot.send_message(message.chat.id, "Введи имя и фамилию ученика для базы")
+    elif text == "Р”РѕР±Р°РІРёС‚СЊ":
+        bot.send_message(message.chat.id, "Р’РІРµРґРё РёРјСЏ Рё С„Р°РјРёР»РёСЋ СѓС‡РµРЅРёРєР° РґР»СЏ Р±Р°Р·С‹")
         mode = "add_student"
 
-    elif text == "Отметить":
+    elif text == "РћС‚РјРµС‚РёС‚СЊ":
         if not students:
-            bot.send_message(message.chat.id, "Ошибка! Сначала добавь учеников в базу")
+            bot.send_message(message.chat.id, "РћС€РёР±РєР°! РЎРЅР°С‡Р°Р»Р° РґРѕР±Р°РІСЊ СѓС‡РµРЅРёРєРѕРІ РІ Р±Р°Р·Сѓ")
         else:
-            bot.send_message(message.chat.id, "Введи имя того, кто пришел или отсутствует")
+            bot.send_message(message.chat.id, "Р’РІРµРґРё РёРјСЏ С‚РѕРіРѕ, РєС‚Рѕ РїСЂРёС€РµР» РёР»Рё РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚")
             mode = "get_name"
 
-    elif text == "Журнал":
+    elif text == "Р–СѓСЂРЅР°Р»":
         if not attendance:
-            bot.send_message(message.chat.id, "В журнале еще нет отметок за сегодня")
+            bot.send_message(message.chat.id, "Р’ Р¶СѓСЂРЅР°Р»Рµ РµС‰Рµ РЅРµС‚ РѕС‚РјРµС‚РѕРє Р·Р° СЃРµРіРѕРґРЅСЏ")
         else:
-            res = "Сегодняшняя посещаемость: "
+            res = "РЎРµРіРѕРґРЅСЏС€РЅСЏСЏ РїРѕСЃРµС‰Р°РµРјРѕСЃС‚СЊ: "
             for name in attendance:
                 res = res + name + ": " + attendance[name] + "; "
             bot.send_message(message.chat.id, res)
 
-    elif text == "Очистить":
+    elif text == "РћС‡РёСЃС‚РёС‚СЊ":
         students.clear()
         attendance.clear()
-        bot.send_message(message.chat.id, "Всё удалено: и база учеников, и журнал")
+        bot.send_message(message.chat.id, "Р’СЃС‘ СѓРґР°Р»РµРЅРѕ: Рё Р±Р°Р·Р° СѓС‡РµРЅРёРєРѕРІ, Рё Р¶СѓСЂРЅР°Р»")
 
     else:
         if mode == "add_student":
             students.append(text)
-            bot.send_message(message.chat.id, "Ученик внесён в базу", reply_markup=main_menu())
+            bot.send_message(message.chat.id, "РЈС‡РµРЅРёРє РІРЅРµСЃС‘РЅ РІ Р±Р°Р·Сѓ", reply_markup=main_menu())
             mode = ""
 
         elif mode == "get_name":
             if text in students:
                 temp_name = text
-                bot.send_message(message.chat.id, "Напиши статус (например: пришел, болеет или н/я)")
+                bot.send_message(message.chat.id, "РќР°РїРёС€Рё СЃС‚Р°С‚СѓСЃ (РЅР°РїСЂРёРјРµСЂ: РїСЂРёС€РµР», Р±РѕР»РµРµС‚ РёР»Рё РЅ/СЏ)")
                 mode = "get_status"
             else:
-                bot.send_message(message.chat.id, "Этого человека нет в базе учеников!")
+                bot.send_message(message.chat.id, "Р­С‚РѕРіРѕ С‡РµР»РѕРІРµРєР° РЅРµС‚ РІ Р±Р°Р·Рµ СѓС‡РµРЅРёРєРѕРІ!")
                 mode = ""
 
         elif mode == "get_status":
             attendance[temp_name] = text
-            bot.send_message(message.chat.id, "Отметка поставлена", reply_markup=main_menu())
+            bot.send_message(message.chat.id, "РћС‚РјРµС‚РєР° РїРѕСЃС‚Р°РІР»РµРЅР°", reply_markup=main_menu())
             mode = ""
             temp_name = ""
 
         else:
-            bot.send_message(message.chat.id, "Пользуйся кнопками внизу", reply_markup=main_menu())
+            bot.send_message(message.chat.id, "РџРѕР»СЊР·СѓР№СЃСЏ РєРЅРѕРїРєР°РјРё РІРЅРёР·Сѓ", reply_markup=main_menu())
 
 bot.polling(none_stop=True)
